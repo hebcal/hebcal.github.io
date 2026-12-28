@@ -23,6 +23,19 @@ The Hebrew calendar is a lunisolar calendar, meaning it is based on both lunar a
 </ul>
 <p>This class uses Rata Die to convert between the Hebrew and Gregorian calendars.</p>
 <p>To calculate times of day, use <code>Zmanim</code> class from <code>@hebcal/core</code></p>
+<p><strong><code>HDate</code> is immutable.</strong> No method changes the date an instance
+represents: <a href="#add" class="tsd-kind-method">HDate.add</a>, <a href="#subtract" class="tsd-kind-method">HDate.subtract</a>, <a href="#next" class="tsd-kind-method">HDate.next</a>,
+<a href="#prev" class="tsd-kind-method">HDate.prev</a>, <a href="#onorbefore" class="tsd-kind-method">HDate.onOrBefore</a> and the rest all return a new
+<code>HDate</code>. Treat the <code>yy</code>, <code>mm</code>, <code>dd</code> and <code>rd</code> fields as read-only; they are
+public for speed and serialization, not for assignment. Libraries rely on
+this to share one instance among many objects: <code>@hebcal/core</code> caches
+holiday events per Hebrew year and hands the same events, and their
+<code>HDate</code>s, to every caller, and <code>calendar()</code> reuses a holiday's <code>HDate</code> for
+other events on the same day. Assigning to a field would silently change
+the date of every event sharing that instance. To get a different date,
+construct a new <code>HDate</code> or use one of the methods above.
+(The only internal write after construction is <a href="#abs" class="tsd-kind-method">HDate.abs</a> lazily
+caching <code>rd</code>, which never changes the date.)</p>
 </div>
 <div class="tsd-comment tsd-typography">
 <div class="tsd-tag-see">
@@ -32,7 +45,7 @@ The Hebrew calendar is a lunisolar calendar, meaning it is based on both lunar a
 </ul>
 </div></div></section><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:45</li></ul></aside>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:59</li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -138,38 +151,45 @@ If an <code>HDate</code> is specified, clones a copy of the given Hebrew date.</
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:84</li></ul></aside></div></li></ul></section></section></details>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:117</li></ul></aside></div></li></ul></section></section></details>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="properties-1">Properties<a href="#properties-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
 <section class="tsd-panel tsd-member tsd-is-external">
-<h3 class="tsd-anchor-link" id="dd"><span>dd</span><a href="#dd" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="dd"><code class="tsd-tag">Readonly</code><span>dd</span><a href="#dd" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">dd</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
-<div class="tsd-comment tsd-typography"><p>Hebrew day within the month (1-30)</p>
+<div class="tsd-comment tsd-typography"><p>Hebrew day within the month (1-30).
+Read-only: never assign (<code>HDate</code> instances are shared); use
+<a href="#getdate" class="tsd-kind-method">HDate.getDate</a> or construct a new <code>HDate</code>.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:51</li></ul></aside></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:80</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-external">
-<h3 class="tsd-anchor-link" id="mm"><span>mm</span><a href="#mm" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="mm"><code class="tsd-tag">Readonly</code><span>mm</span><a href="#mm" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">mm</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
-<div class="tsd-comment tsd-typography"><p>Hebrew month of year (1=NISAN, 7=TISHREI)</p>
+<div class="tsd-comment tsd-typography"><p>Hebrew month of year (1=NISAN, 7=TISHREI).
+Read-only: never assign (<code>HDate</code> instances are shared); use
+<a href="#getmonth" class="tsd-kind-method">HDate.getMonth</a> or construct a new <code>HDate</code>.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:49</li></ul></aside></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:73</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-external">
-<h3 class="tsd-anchor-link" id="rd"><code class="tsd-tag">Optional</code><span>rd</span><a href="#rd" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="rd"><code class="tsd-tag">Optional</code> <code class="tsd-tag">Readonly</code><span>rd</span><a href="#rd" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">rd</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span></div>
-<div class="tsd-comment tsd-typography"><p>absolute Rata Die (R.D.) days</p>
+<div class="tsd-comment tsd-typography"><p>Absolute Rata Die (R.D.) days, cached lazily by <a href="#abs" class="tsd-kind-method">HDate.abs</a>.
+Read-only: never assign; call <a href="#abs" class="tsd-kind-method">HDate.abs</a> instead.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:53</li></ul></aside></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:86</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-external">
-<h3 class="tsd-anchor-link" id="yy"><span>yy</span><a href="#yy" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="yy"><code class="tsd-tag">Readonly</code><span>yy</span><a href="#yy" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">yy</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
-<div class="tsd-comment tsd-typography"><p>Hebrew year, 1-9999</p>
+<div class="tsd-comment tsd-typography"><p>Hebrew year, 1-9999.
+Read-only: never assign (<code>HDate</code> instances are shared); use
+<a href="#getfullyear" class="tsd-kind-method">HDate.getFullYear</a> or construct a new <code>HDate</code>.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:47</li></ul></aside></section></section></details>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:66</li></ul></aside></section></section></details>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="methods-1">Methods<a href="#methods-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
@@ -194,7 +214,7 @@ Note also that R.D. = Julian Date − 1,721,424.5</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:170</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:203</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="add"><span>add</span><a href="#add" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -257,7 +277,7 @@ Note, short forms are case sensitive.</p>
 <h4 class="tsd-anchor-link" id="throws">Throws<a href="#throws" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>if <code>units</code> is not a recognized unit of time</p>
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:331</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:364</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="after"><span>after</span><a href="#after" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -284,7 +304,7 @@ occurrence a week later is returned.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:290</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:323</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="before"><span>before</span><a href="#before" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -311,7 +331,7 @@ previous occurrence a week earlier is returned.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:230</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:263</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="daysinmonth"><span>days<wbr/>In<wbr/>Month</span><a href="#daysinmonth" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -329,7 +349,7 @@ previous occurrence a week earlier is returned.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:123</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:156</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="deltadays"><span>delta<wbr/>Days</span><a href="#deltadays" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -356,7 +376,7 @@ if the order of the two dates is reversed.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:372</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:405</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="getdate"><span>get<wbr/>Date</span><a href="#getdate" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -374,7 +394,7 @@ if the order of the two dates is reversed.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:131</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:164</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="getday"><span>get<wbr/>Day</span><a href="#getday" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -394,7 +414,7 @@ where 0 represents Sunday, 1 represents Monday, 6 represents Saturday.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:142</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:175</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="getfullyear"><span>get<wbr/>Full<wbr/>Year</span><a href="#getfullyear" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -412,7 +432,7 @@ where 0 represents Sunday, 1 represents Monday, 6 represents Saturday.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:92</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:125</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="getmonth"><span>get<wbr/>Month</span><a href="#getmonth" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -430,7 +450,7 @@ where 0 represents Sunday, 1 represents Monday, 6 represents Saturday.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:107</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:140</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="getmonthname"><span>get<wbr/>Month<wbr/>Name</span><a href="#getmonthname" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -447,7 +467,7 @@ where 0 represents Sunday, 1 represents Monday, 6 represents Saturday.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:189</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:222</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="gettishreimonth"><span>get<wbr/>Tishrei<wbr/>Month</span><a href="#gettishreimonth" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -465,7 +485,7 @@ where 0 represents Sunday, 1 represents Monday, 6 represents Saturday.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:115</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:148</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="greg"><span>greg</span><a href="#greg" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -488,7 +508,7 @@ function would return only the date 13 November 2008.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:160</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:193</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="isleapyear"><span>is<wbr/>Leap<wbr/>Year</span><a href="#isleapyear" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -505,7 +525,7 @@ function would return only the date 13 November 2008.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:99</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:132</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="issamedate"><span>is<wbr/>Same<wbr/>Date</span><a href="#issamedate" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -528,7 +548,7 @@ function would return only the date 13 November 2008.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:381</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:414</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="nearest"><span>nearest</span><a href="#nearest" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -555,7 +575,7 @@ both directions resolves to the later one.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:259</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:292</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="next"><span>next</span><a href="#next" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -573,7 +593,7 @@ both directions resolves to the later one.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:298</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:331</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="onorafter"><span>on<wbr/>Or<wbr/>After</span><a href="#onorafter" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -598,7 +618,7 @@ both directions resolves to the later one.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:273</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:306</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="onorbefore"><span>on<wbr/>Or<wbr/>Before</span><a href="#onorbefore" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -623,7 +643,7 @@ both directions resolves to the later one.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:244</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:277</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="prev"><span>prev</span><a href="#prev" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -641,7 +661,7 @@ both directions resolves to the later one.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:306</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:339</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="render"><span>render</span><a href="#render" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -671,7 +691,7 @@ including ordinal e.g. <code>'15th of Cheshvan, 5769'</code>.</p>
 <h4 class="tsd-anchor-link" id="see-2">See<a href="#see-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p><a href="Locale.html" class="tsd-kind-class">Locale</a></p>
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:205</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:238</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="rendergematriya"><span>render<wbr/>Gematriya</span><a href="#rendergematriya" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -697,7 +717,7 @@ including ordinal e.g. <code>'15th of Cheshvan, 5769'</code>.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:217</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:250</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="subtract"><span>subtract</span><a href="#subtract" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -760,7 +780,7 @@ Note, short forms are case sensitive.</p>
 <h4 class="tsd-anchor-link" id="throws-1">Throws<a href="#throws-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>if <code>units</code> is not a recognized unit of time</p>
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:355</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:388</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="tostring"><span>to<wbr/>String</span><a href="#tostring" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -777,7 +797,7 @@ Note, short forms are case sensitive.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:388</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:421</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="dayonorbefore"><code class="tsd-tag">Static</code><span>day<wbr/>On<wbr/>Or<wbr/>Before</span><a href="#dayonorbefore" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -812,7 +832,7 @@ wrap this with those offsets already applied.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:490</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:523</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="daysinmonth-2"><code class="tsd-tag">Static</code><span>days<wbr/>In<wbr/>Month</span><a href="#daysinmonth-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -838,7 +858,7 @@ wrap this with those offsets already applied.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:413</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:446</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="daysinyear"><code class="tsd-tag">Static</code><span>days<wbr/>In<wbr/>Year</span><a href="#daysinyear" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -863,7 +883,7 @@ Leap years can have 383, 384, or 385 days.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:443</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:476</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="fromgematriyastring"><code class="tsd-tag">Static</code><span>from<wbr/>Gematriya<wbr/>String</span><a href="#fromgematriyastring" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -901,7 +921,7 @@ or the month name is not recognized</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:519</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:552</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="getmonthname-2"><code class="tsd-tag">Static</code><span>get<wbr/>Month<wbr/>Name</span><a href="#getmonthname-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -928,7 +948,7 @@ for example 'Elul' or 'Cheshvan'.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:423</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:456</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="hebrew2abs"><code class="tsd-tag">Static</code><span>hebrew2abs</span><a href="#hebrew2abs" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -959,7 +979,7 @@ Calendar.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:182</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:215</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="ishdate"><code class="tsd-tag">Static</code><span>is<wbr/>H<wbr/>Date</span><a href="#ishdate" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -980,7 +1000,7 @@ Calendar.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:500</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:533</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="isleapyear-2"><code class="tsd-tag">Static</code><span>is<wbr/>Leap<wbr/>Year</span><a href="#isleapyear-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -1003,7 +1023,7 @@ Calendar.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:396</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:429</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="longcheshvan"><code class="tsd-tag">Static</code><span>long<wbr/>Cheshvan</span><a href="#longcheshvan" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -1026,7 +1046,7 @@ Calendar.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:451</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:484</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="monthfromname"><code class="tsd-tag">Static</code><span>month<wbr/>From<wbr/>Name</span><a href="#monthfromname" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -1047,7 +1067,7 @@ Calendar.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:468</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:501</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="monthnum"><code class="tsd-tag">Static</code><span>month<wbr/>Num</span><a href="#monthnum" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -1070,7 +1090,7 @@ Calendar.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:433</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:466</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="monthsinyear"><code class="tsd-tag">Static</code><span>months<wbr/>In<wbr/>Year</span><a href="#monthsinyear" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -1093,7 +1113,7 @@ Calendar.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:404</li></ul></aside></div></li></ul></section>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:437</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="shortkislev"><code class="tsd-tag">Static</code><span>short<wbr/>Kislev</span><a href="#shortkislev" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -1116,7 +1136,7 @@ Calendar.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:459</li></ul></aside></div></li></ul></section></section></details></div>
+<li>Defined in node_modules/@hebcal/hdate/dist/esm/hdate.d.ts:492</li></ul></aside></div></li></ul></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
