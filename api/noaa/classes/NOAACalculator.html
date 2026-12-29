@@ -11,22 +11,24 @@
 <li><a href="" aria-current="page">NOAACalculator</a></li></ul>
 <h1>Class NOAACalculator</h1></div>
 <section class="tsd-panel tsd-comment">
-<div class="tsd-comment tsd-typography"><p>Implementation of sunrise and sunset methods to calculate astronomical times based on the <a
-href="http://noaa.gov">NOAA</a> algorithm. This calculator uses the Java algorithm based on the implementation by <a
-href="http://noaa.gov">NOAA - National Oceanic and Atmospheric Administration</a>'s &lt;a href =../media/src
-&quot;<a href="http://www.srrb.noaa.gov/highlights/sunrise/sunrise.html">http://www.srrb.noaa.gov/highlights/sunrise/sunrise.html</a>&quot;&gt;Surface Radiation Research Branch</a>. NOAA's <a
-href="http://www.srrb.noaa.gov/highlights/sunrise/solareqns.PDF">implementation</a> is based on equations from <a
-href="http://www.willbell.com/math/mc1.htm">Astronomical Algorithms</a> by <a
-href="http://en.wikipedia.org/wiki/Jean_Meeus">Jean Meeus</a>. Added to the algorithm is an adjustment of the zenith
-to account for elevation. The algorithm can be found in the <a
-href="http://en.wikipedia.org/wiki/Sunrise_equation">Wikipedia Sunrise Equation</a> article.</p>
+<div class="tsd-comment tsd-typography"><p>Calculates sunrise, sunset, twilight and related times for one location on
+one calendar date, using the algorithm of the US National Oceanic and
+Atmospheric Administration (NOAA).</p>
+<p>This is a port of <code>NOAACalculator</code> from
+<a href="https://github.com/KosherJava/zmanim">KosherJava</a>, along with the parts of
+its <code>AstronomicalCalendar</code> that turn the results into moments in time.</p>
+<p>Methods return a <code>Date</code>, or <code>null</code> when the event does not happen, as with
+sunrise during an Arctic summer. A <code>Date</code> is a moment in time and carries no
+time zone, so supply the location's zone to display it.</p>
 </div>
 <div class="tsd-comment tsd-typography">
-<div class="tsd-tag-author">
-<h4 class="tsd-anchor-link" id="author">Author<a href="#author" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>© Eliyahu Hershfeld 2011 - 2019</p>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="example">Example<a href="#example" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">denver</span><span class="hl-1"> = </span><span class="hl-5">new</span><span class="hl-1"> </span><span class="hl-0">GeoLocation</span><span class="hl-1">(</span><span class="hl-2">&#39;Denver&#39;</span><span class="hl-1">, </span><span class="hl-7">39.73915</span><span class="hl-1">, -</span><span class="hl-7">104.9847</span><span class="hl-1">, </span><span class="hl-7">1636</span><span class="hl-1">, </span><span class="hl-2">&#39;America/Denver&#39;</span><span class="hl-1">);</span><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">calculator</span><span class="hl-1"> = </span><span class="hl-5">new</span><span class="hl-1"> </span><span class="hl-0">NOAACalculator</span><span class="hl-1">(</span><span class="hl-4">denver</span><span class="hl-1">, </span><span class="hl-5">new</span><span class="hl-1"> </span><span class="hl-0">Date</span><span class="hl-1">(</span><span class="hl-7">2020</span><span class="hl-1">, </span><span class="hl-7">5</span><span class="hl-1">, </span><span class="hl-7">5</span><span class="hl-1">));</span><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">sunset</span><span class="hl-1"> = </span><span class="hl-4">calculator</span><span class="hl-1">.</span><span class="hl-0">getSunset</span><span class="hl-1">();</span><br/><span class="hl-4">sunset</span><span class="hl-1">?.</span><span class="hl-0">toLocaleTimeString</span><span class="hl-1">(</span><span class="hl-2">&#39;en-US&#39;</span><span class="hl-1">, {</span><span class="hl-4">timeZone:</span><span class="hl-1"> </span><span class="hl-4">denver</span><span class="hl-1">.</span><span class="hl-4">timeZone</span><span class="hl-1">}); </span><span class="hl-8">// &#39;8:32:55 PM&#39;</span>
+</code><button type="button">Copy</button></pre>
+
 </div></div></section><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L189">index.ts:189</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/hebcal/noaa/blob/1924d94c4f6531ba428c6fd081c5feab496655ca/src/calculator.ts#L73">calculator.ts:73</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -38,39 +40,31 @@ href="http://en.wikipedia.org/wiki/Sunrise_equation">Wikipedia Sunrise Equation<
 </div></section>
 <section class="tsd-index-section">
 <h3 class="tsd-index-heading tsd-anchor-link" id="properties">Properties<a href="#properties" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<div class="tsd-index-list"><a href="#astronomical_zenith" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ASTRONOMICAL_<wbr/>ZENITH</span></a>
-<a href="#civil_zenith" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>CIVIL_<wbr/>ZENITH</span></a>
-<a href="#nautical_zenith" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>NAUTICAL_<wbr/>ZENITH</span></a>
+<div class="tsd-index-list"><a href="#location" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>location</span></a>
 </div></section>
 <section class="tsd-index-section">
 <h3 class="tsd-index-heading tsd-anchor-link" id="methods">Methods<a href="#methods" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<div class="tsd-index-list"><a href="#adjustzenith" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>adjust<wbr/>Zenith</span></a>
-<a href="#getbeginastronomicaltwilight" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Begin<wbr/>Astronomical<wbr/>Twilight</span></a>
+<div class="tsd-index-list"><a href="#getbeginastronomicaltwilight" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Begin<wbr/>Astronomical<wbr/>Twilight</span></a>
 <a href="#getbeginciviltwilight" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Begin<wbr/>Civil<wbr/>Twilight</span></a>
 <a href="#getbeginnauticaltwilight" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Begin<wbr/>Nautical<wbr/>Twilight</span></a>
-<a href="#getdatefromtime" class="tsd-index-link tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Date<wbr/>From<wbr/>Time</span></a>
-<a href="#getelevationadjustment" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Elevation<wbr/>Adjustment</span></a>
 <a href="#getendastronomicaltwilight" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>End<wbr/>Astronomical<wbr/>Twilight</span></a>
 <a href="#getendciviltwilight" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>End<wbr/>Civil<wbr/>Twilight</span></a>
 <a href="#getendnauticaltwilight" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>End<wbr/>Nautical<wbr/>Twilight</span></a>
-<a href="#getepochmillisfromtime" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Epoch<wbr/>Millis<wbr/>From<wbr/>Time</span></a>
+<a href="#getendofday" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>End<wbr/>Of<wbr/>Day</span></a>
+<a href="#getlocalmeantime" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Local<wbr/>Mean<wbr/>Time</span></a>
 <a href="#getsealevelsunrise" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Sea<wbr/>Level<wbr/>Sunrise</span></a>
 <a href="#getsealevelsunset" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Sea<wbr/>Level<wbr/>Sunset</span></a>
+<a href="#getsolarmidnight" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Solar<wbr/>Midnight</span></a>
+<a href="#getstartofday" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Start<wbr/>Of<wbr/>Day</span></a>
 <a href="#getsunrise" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Sunrise</span></a>
 <a href="#getsunriseoffsetbydegrees" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Sunrise<wbr/>Offset<wbr/>By<wbr/>Degrees</span></a>
 <a href="#getsunset" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Sunset</span></a>
 <a href="#getsunsetoffsetbydegrees" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Sunset<wbr/>Offset<wbr/>By<wbr/>Degrees</span></a>
 <a href="#getsuntransit" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Sun<wbr/>Transit</span></a>
 <a href="#gettemporalhour" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Temporal<wbr/>Hour</span></a>
-<a href="#getutcsealevelsunrise" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>UTC<wbr/>Sea<wbr/>Level<wbr/>Sunrise</span></a>
-<a href="#getutcsealevelsunset" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>UTC<wbr/>Sea<wbr/>Level<wbr/>Sunset</span></a>
-<a href="#getutcsunrise" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>UTC<wbr/>Sunrise</span></a>
-<a href="#getutcsunrise0" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>UTC<wbr/>Sunrise0</span></a>
-<a href="#getutcsunset" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>UTC<wbr/>Sunset</span></a>
-<a href="#getutcsunset0" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>UTC<wbr/>Sunset0</span></a>
+<a href="#gettimeatazimuth" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Time<wbr/>At<wbr/>Azimuth</span></a>
 <a href="#getsolarazimuth" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Solar<wbr/>Azimuth</span></a>
 <a href="#getsolarelevation" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Solar<wbr/>Elevation</span></a>
-<a href="#gettimeoffset" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Time<wbr/>Offset</span></a>
 </div></section></div></details></section></section>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Constructors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="constructors-1">Constructors<a href="#constructors-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
@@ -79,740 +73,338 @@ href="http://en.wikipedia.org/wiki/Sunrise_equation">Wikipedia Sunrise Equation<
 <h3 class="tsd-anchor-link" id="constructor"><span>constructor</span><a href="#constructor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="constructornoaacalculator"><span class="tsd-signature-keyword">new</span> <span class="tsd-kind-constructor-signature">NOAACalculator</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">geoLocation</span><span class="tsd-signature-symbol">:</span> <a href="GeoLocation.html" class="tsd-signature-type tsd-kind-class">GeoLocation</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">date</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">PlainDate</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">NOAACalculator</a><a href="#constructornoaacalculator" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="constructornoaacalculator"><span class="tsd-signature-keyword">new</span> <span class="tsd-kind-constructor-signature">NOAACalculator</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">location</span><span class="tsd-signature-symbol">:</span> <a href="GeoLocation.html" class="tsd-signature-type tsd-kind-class">GeoLocation</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">date</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Date</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">options</span><span class="tsd-signature-symbol">?:</span> <a href="../interfaces/NOAACalculatorOptions.html" class="tsd-signature-type tsd-kind-interface">NOAACalculatorOptions</a><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">NOAACalculator</a><a href="#constructornoaacalculator" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>A constructor that takes in <a href="http://en.wikipedia.org/wiki/Geolocation">geolocation</a> information as a
-parameter.</p>
-</div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">geoLocation</span>: <a href="GeoLocation.html" class="tsd-signature-type tsd-kind-class">GeoLocation</a></span>
-<div class="tsd-comment tsd-typography"><p>The location information used for calculating astronomical sun times.</p>
+<li><span><span class="tsd-kind-parameter">location</span>: <a href="GeoLocation.html" class="tsd-signature-type tsd-kind-class">GeoLocation</a></span>
+<div class="tsd-comment tsd-typography"><p>the location to calculate times for</p>
 </div></li>
-<li><span><span class="tsd-kind-parameter">date</span>: <span class="tsd-signature-type">PlainDate</span></span></li></ul></div>
-<h4 class="tsd-returns-title">Returns <a href="" class="tsd-signature-type tsd-kind-class">NOAACalculator</a></h4><aside class="tsd-sources">
+<li><span><span class="tsd-kind-parameter">date</span>: <span class="tsd-signature-type">Date</span></span>
+<div class="tsd-comment tsd-typography"><p>the calendar date at that location. Only the year, month and
+day are used, as given by <code>getFullYear()</code>, <code>getMonth()</code> and <code>getDate()</code>,
+so <code>new Date(2020, 5, 5)</code> is June 5 whatever the time zone of the process
+or browser. Avoid <code>new Date('2020-06-05')</code>: it means midnight UTC, which
+is still June 4 in the Americas.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">options</span>: <a href="../interfaces/NOAACalculatorOptions.html" class="tsd-signature-type tsd-kind-interface">NOAACalculatorOptions</a><span class="tsd-signature-symbol"> = {}</span></span>
+<div class="tsd-comment tsd-typography"><p>settings that change how sunrise and sunset are defined</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <a href="" class="tsd-signature-type tsd-kind-class">NOAACalculator</a></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-throws">
+<h4 class="tsd-anchor-link" id="throws">Throws<a href="#throws" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>if the date is invalid, the location's time zone is
+unknown, or an option is out of range</p>
+</div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L198">index.ts:198</a></li></ul></aside></div></li></ul></section></section></details>
+<li>Defined in <a href="https://github.com/hebcal/noaa/blob/1924d94c4f6531ba428c6fd081c5feab496655ca/src/calculator.ts#L96">calculator.ts:96</a></li></ul></aside></div></li></ul></section></section></details>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="properties-1">Properties<a href="#properties-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
 <section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="astronomical_zenith"><code class="tsd-tag">Static</code> <code class="tsd-tag">Readonly</code><span>ASTRONOMICAL_<wbr/>ZENITH</span><a href="#astronomical_zenith" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<div class="tsd-signature"><span class="tsd-kind-property">ASTRONOMICAL_ZENITH</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 108</span></div>
-<div class="tsd-comment tsd-typography"><p>Sun's zenith at astronomical twilight (108°).</p>
+<h3 class="tsd-anchor-link" id="location"><code class="tsd-tag">Readonly</code><span>location</span><a href="#location" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">location</span><span class="tsd-signature-symbol">:</span> <a href="GeoLocation.html" class="tsd-signature-type tsd-kind-class">GeoLocation</a></div>
+<div class="tsd-comment tsd-typography"><p>The location that times are calculated for</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L229">index.ts:229</a></li></ul></aside></section>
-<section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="civil_zenith"><code class="tsd-tag">Static</code> <code class="tsd-tag">Readonly</code><span>CIVIL_<wbr/>ZENITH</span><a href="#civil_zenith" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<div class="tsd-signature"><span class="tsd-kind-property">CIVIL_ZENITH</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 96</span></div>
-<div class="tsd-comment tsd-typography"><p>Sun's zenith at civil twilight (96°).</p>
-</div><aside class="tsd-sources">
-<ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L223">index.ts:223</a></li></ul></aside></section>
-<section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="nautical_zenith"><code class="tsd-tag">Static</code> <code class="tsd-tag">Readonly</code><span>NAUTICAL_<wbr/>ZENITH</span><a href="#nautical_zenith" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<div class="tsd-signature"><span class="tsd-kind-property">NAUTICAL_ZENITH</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 102</span></div>
-<div class="tsd-comment tsd-typography"><p>Sun's zenith at nautical twilight (102°).</p>
-</div><aside class="tsd-sources">
-<ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L226">index.ts:226</a></li></ul></aside></section></section></details>
+<li>Defined in <a href="https://github.com/hebcal/noaa/blob/1924d94c4f6531ba428c6fd081c5feab496655ca/src/calculator.ts#L75">calculator.ts:75</a></li></ul></aside></section></section></details>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="methods-1">Methods<a href="#methods-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
 <section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="adjustzenith"><span>adjust<wbr/>Zenith</span><a href="#adjustzenith" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<ul class="tsd-signatures">
-<li class="">
-<div class="tsd-signature tsd-anchor-link" id="adjustzenith-1"><span class="tsd-kind-call-signature">adjustZenith</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">zenith</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">elevation</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><a href="#adjustzenith-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Adjusts the zenith of astronomical sunrise and sunset to account for solar refraction, solar radius and
-elevation. The value for Sun's zenith and true rise/set Zenith (used in this class and subclasses) is the angle
-that the center of the Sun makes to a line perpendicular to the Earth's surface. If the Sun were a point and the
-Earth were without an atmosphere, true sunset and sunrise would correspond to a 90° zenith. Because the Sun
-is not a point, and because the atmosphere refracts light, this 90° zenith does not, in fact, correspond to
-true sunset or sunrise, instead the centre of the Sun's disk must lie just below the horizon for the upper edge
-to be obscured. This means that a zenith of just above 90° must be used. The Sun subtends an angle of 16
-minutes of arc, and atmospheric refraction
-accounts for 34 minutes or so, giving a total
-of 50 arcminutes. The total value for ZENITH is 90+(5/6) or 90.8333333° for true sunrise/sunset. Since a
-person at an elevation can see blow the horizon of a person at sea level, this will also adjust the zenith to
-account for elevation if available. Note that this will only adjust the value if the zenith is exactly 90 degrees.
-For values below and above this no correction is done. As an example, astronomical twilight is when the sun is
-18° below the horizon or <a href="#astronomical_zenith" class="tsd-kind-property">108°</a>. This is traditionally calculated with none of the above mentioned adjustments. The same goes
-for various <em>tzais</em> and <em>alos</em> times such as the
-ZmanimCalendar#ZENITH_16_POINT_1 16.1° dip used in
-ComplexZmanimCalendar#getAlos16Point1Degrees.</p>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">zenith</span>: <span class="tsd-signature-type">number</span></span>
-<div class="tsd-comment tsd-typography"><p>the azimuth below the vertical zenith of 90°. For sunset typically the <a href="#adjustzenith" class="tsd-kind-method">*            zenith</a> used for the calculation uses geometric zenith of 90° and <a href="#adjustzenith" class="tsd-kind-method">adjusts</a>
-this slightly to account for solar refraction and the sun's radius. Another example would be
-<a href="#getendnauticaltwilight" class="tsd-kind-method">getEndNauticalTwilight</a> that passes
-<a href="#nautical_zenith" class="tsd-kind-property">NAUTICAL_ZENITH</a> to this method.</p>
-</div></li>
-<li><span><span class="tsd-kind-parameter">elevation</span>: <span class="tsd-signature-type">number</span></span>
-<div class="tsd-comment tsd-typography"><p>elevation in Meters.</p>
-</div></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span></h4><p>The zenith adjusted to include the sun's radius, refracton
-and <a href="#getelevationadjustment" class="tsd-kind-method">elevation</a> adjustment. This will only be adjusted for
-sunrise and sunset (if the zenith == 90°)</p>
-
-<div class="tsd-comment tsd-typography">
-<div class="tsd-tag-see">
-<h4 class="tsd-anchor-link" id="see">See<a href="#see" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>getElevationAdjustment</p>
-</div></div><aside class="tsd-sources">
-<ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L630">index.ts:630</a></li></ul></aside></div></li></ul></section>
-<section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getbeginastronomicaltwilight"><span>get<wbr/>Begin<wbr/>Astronomical<wbr/>Twilight</span><a href="#getbeginastronomicaltwilight" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="getbeginastronomicaltwilight-1"><span class="tsd-kind-call-signature">getBeginAstronomicalTwilight</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getbeginastronomicaltwilight-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="getbeginastronomicaltwilight-1"><span class="tsd-kind-call-signature">getBeginAstronomicalTwilight</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getbeginastronomicaltwilight-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>A method that returns the beginning of astronomical twilight using a zenith of <a href="#astronomical_zenith" class="tsd-kind-property">* 108°</a>.</p>
+<div class="tsd-comment tsd-typography"><p>Returns the start of astronomical twilight, when the sun is 18° below the horizon.</p>
 </div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>The <code>Date</code> of the beginning of astronomical twilight using a zenith of 108°. If the
-calculation can't be computed, null will be returned. See detailed explanation on top of the page.</p>
-
-<div class="tsd-comment tsd-typography">
-<div class="tsd-tag-see">
-<h4 class="tsd-anchor-link" id="see-1">See<a href="#see-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>ASTRONOMICAL_ZENITH</p>
-</div></div><aside class="tsd-sources">
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L316">index.ts:316</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hebcal/noaa/blob/1924d94c4f6531ba428c6fd081c5feab496655ca/src/calculator.ts#L179">calculator.ts:179</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getbeginciviltwilight"><span>get<wbr/>Begin<wbr/>Civil<wbr/>Twilight</span><a href="#getbeginciviltwilight" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="getbeginciviltwilight-1"><span class="tsd-kind-call-signature">getBeginCivilTwilight</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getbeginciviltwilight-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="getbeginciviltwilight-1"><span class="tsd-kind-call-signature">getBeginCivilTwilight</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getbeginciviltwilight-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>A method that returns the beginning of civil twilight (dawn) using a zenith of <a href="#civil_zenith" class="tsd-kind-property">96°</a>.</p>
+<div class="tsd-comment tsd-typography"><p>Returns the start of civil twilight, when the sun is 6° below the horizon.</p>
 </div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>The <code>Date</code> of the beginning of civil twilight using a zenith of 96°. If the calculation
-can't be computed, null will be returned. See detailed explanation on top of the page.</p>
-
-<div class="tsd-comment tsd-typography">
-<div class="tsd-tag-see">
-<h4 class="tsd-anchor-link" id="see-2">See<a href="#see-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>CIVIL_ZENITH</p>
-</div></div><aside class="tsd-sources">
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L293">index.ts:293</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hebcal/noaa/blob/1924d94c4f6531ba428c6fd081c5feab496655ca/src/calculator.ts#L169">calculator.ts:169</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getbeginnauticaltwilight"><span>get<wbr/>Begin<wbr/>Nautical<wbr/>Twilight</span><a href="#getbeginnauticaltwilight" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="getbeginnauticaltwilight-1"><span class="tsd-kind-call-signature">getBeginNauticalTwilight</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getbeginnauticaltwilight-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="getbeginnauticaltwilight-1"><span class="tsd-kind-call-signature">getBeginNauticalTwilight</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getbeginnauticaltwilight-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>A method that returns the beginning of nautical twilight using a zenith of <a href="#nautical_zenith" class="tsd-kind-property">102°</a>.</p>
+<div class="tsd-comment tsd-typography"><p>Returns the start of nautical twilight, when the sun is 12° below the horizon.</p>
 </div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>The <code>Date</code> of the beginning of nautical twilight using a zenith of 102°. If the
-calculation can't be computed null will be returned. See detailed explanation on top of the page.</p>
-
-<div class="tsd-comment tsd-typography">
-<div class="tsd-tag-see">
-<h4 class="tsd-anchor-link" id="see-3">See<a href="#see-3" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>NAUTICAL_ZENITH</p>
-</div></div><aside class="tsd-sources">
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L304">index.ts:304</a></li></ul></aside></div></li></ul></section>
-<section class="tsd-panel tsd-member tsd-is-protected">
-<h3 class="tsd-anchor-link" id="getdatefromtime"><code class="tsd-tag">Protected</code><span>get<wbr/>Date<wbr/>From<wbr/>Time</span><a href="#getdatefromtime" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<ul class="tsd-signatures tsd-is-protected">
-<li class="tsd-is-protected">
-<div class="tsd-signature tsd-anchor-link" id="getdatefromtime-1"><span class="tsd-kind-call-signature">getDateFromTime</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">time</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">isSunrise</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getdatefromtime-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description"><code class="tsd-tag">Protected</code>
-<div class="tsd-comment tsd-typography"><p>A method that returns a <code>Date</code> from the time passed in as a parameter.</p>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">time</span>: <span class="tsd-signature-type">number</span></span>
-<div class="tsd-comment tsd-typography"><p>The time to be set as the time for the <code>Date</code>. The time expected is in the format: 18.75
-for 6:45:00 PM.</p>
-</div></li>
-<li><span><span class="tsd-kind-parameter">isSunrise</span>: <span class="tsd-signature-type">boolean</span></span>
-<div class="tsd-comment tsd-typography"><p>true if the time is sunrise, and false if it is sunset</p>
-</div></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>The Date.</p>
-<aside class="tsd-sources">
-<ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L810">index.ts:810</a></li></ul></aside></div></li></ul></section>
-<section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="getelevationadjustment"><span>get<wbr/>Elevation<wbr/>Adjustment</span><a href="#getelevationadjustment" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<ul class="tsd-signatures">
-<li class="">
-<div class="tsd-signature tsd-anchor-link" id="getelevationadjustment-1"><span class="tsd-kind-call-signature">getElevationAdjustment</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">elevation</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><a href="#getelevationadjustment-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Method to return the adjustment to the zenith required to account for the elevation. Since a person at a higher
-elevation can see farther below the horizon, the calculation for sunrise / sunset is calculated below the horizon
-used at sea level. This is only used for sunrise and sunset and not times before or after it such as
-<a href="#getbeginnauticaltwilight" class="tsd-kind-method">() nautical twilight</a> since those
-calculations are based on the level of available light at the given dip below the horizon, something that is not
-affected by elevation, the adjustment should only made if the zenith == 90° <a href="#adjustzenith" class="tsd-kind-method">adjusted</a>
-for refraction and solar radius. The algorithm used is</p>
-<pre>
-elevationAdjustment = Math.toDegrees(Math.acos(earthRadiusInMeters / (earthRadiusInMeters + elevationMeters)));
-</pre>
-<p>The source of this algorithm is <a href="http://www.calendarists.com">Calendrical Calculations</a> by Edward M.
-Reingold and Nachum Dershowitz. An alternate algorithm that produces an almost identical (but not accurate)
-result found in Ma'aglay Tzedek by Moishe Kosower and other sources is:</p>
-<pre>
-elevationAdjustment = 0.0347 * Math.sqrt(elevationMeters);
-</pre></div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">elevation</span>: <span class="tsd-signature-type">number</span></span>
-<div class="tsd-comment tsd-typography"><p>elevation in Meters.</p>
-</div></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span></h4><p>the adjusted zenith</p>
-<aside class="tsd-sources">
-<ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L589">index.ts:589</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hebcal/noaa/blob/1924d94c4f6531ba428c6fd081c5feab496655ca/src/calculator.ts#L174">calculator.ts:174</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getendastronomicaltwilight"><span>get<wbr/>End<wbr/>Astronomical<wbr/>Twilight</span><a href="#getendastronomicaltwilight" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="getendastronomicaltwilight-1"><span class="tsd-kind-call-signature">getEndAstronomicalTwilight</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getendastronomicaltwilight-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="getendastronomicaltwilight-1"><span class="tsd-kind-call-signature">getEndAstronomicalTwilight</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getendastronomicaltwilight-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>A method that returns the end of astronomical twilight using a zenith of <a href="#astronomical_zenith" class="tsd-kind-property">108°</a>.</p>
+<div class="tsd-comment tsd-typography"><p>Returns the end of astronomical twilight, when the sun is 18° below the horizon.</p>
 </div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>The <code>Date</code> of the end of astronomical twilight using a zenith of <a href="#astronomical_zenith" class="tsd-kind-property">*         108°</a>. If the calculation can't be computed, null will be returned. See detailed explanation on top
-of the page.</p>
-
-<div class="tsd-comment tsd-typography">
-<div class="tsd-tag-see">
-<h4 class="tsd-anchor-link" id="see-4">See<a href="#see-4" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>ASTRONOMICAL_ZENITH</p>
-</div></div><aside class="tsd-sources">
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L396">index.ts:396</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hebcal/noaa/blob/1924d94c4f6531ba428c6fd081c5feab496655ca/src/calculator.ts#L194">calculator.ts:194</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getendciviltwilight"><span>get<wbr/>End<wbr/>Civil<wbr/>Twilight</span><a href="#getendciviltwilight" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="getendciviltwilight-1"><span class="tsd-kind-call-signature">getEndCivilTwilight</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getendciviltwilight-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="getendciviltwilight-1"><span class="tsd-kind-call-signature">getEndCivilTwilight</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getendciviltwilight-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>A method that returns the end of civil twilight using a zenith of <a href="#civil_zenith" class="tsd-kind-property">96°</a>.</p>
+<div class="tsd-comment tsd-typography"><p>Returns the end of civil twilight, when the sun is 6° below the horizon.</p>
 </div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>The <code>Date</code> of the end of civil twilight using a zenith of <a href="#civil_zenith" class="tsd-kind-property">96°</a>. If
-the calculation can't be computed, null will be returned. See detailed explanation on top of the page.</p>
-
-<div class="tsd-comment tsd-typography">
-<div class="tsd-tag-see">
-<h4 class="tsd-anchor-link" id="see-5">See<a href="#see-5" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>CIVIL_ZENITH</p>
-</div></div><aside class="tsd-sources">
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L372">index.ts:372</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hebcal/noaa/blob/1924d94c4f6531ba428c6fd081c5feab496655ca/src/calculator.ts#L184">calculator.ts:184</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getendnauticaltwilight"><span>get<wbr/>End<wbr/>Nautical<wbr/>Twilight</span><a href="#getendnauticaltwilight" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="getendnauticaltwilight-1"><span class="tsd-kind-call-signature">getEndNauticalTwilight</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getendnauticaltwilight-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="getendnauticaltwilight-1"><span class="tsd-kind-call-signature">getEndNauticalTwilight</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getendnauticaltwilight-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>A method that returns the end of nautical twilight using a zenith of <a href="#nautical_zenith" class="tsd-kind-property">102°</a>.</p>
+<div class="tsd-comment tsd-typography"><p>Returns the end of nautical twilight, when the sun is 12° below the horizon.</p>
 </div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>The <code>Date</code> of the end of nautical twilight using a zenith of <a href="#nautical_zenith" class="tsd-kind-property">102°</a>
-. If the calculation can't be computed, null will be returned. See detailed explanation on top of the
-page.</p>
-
-<div class="tsd-comment tsd-typography">
-<div class="tsd-tag-see">
-<h4 class="tsd-anchor-link" id="see-6">See<a href="#see-6" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>NAUTICAL_ZENITH</p>
-</div></div><aside class="tsd-sources">
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L384">index.ts:384</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hebcal/noaa/blob/1924d94c4f6531ba428c6fd081c5feab496655ca/src/calculator.ts#L189">calculator.ts:189</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="getepochmillisfromtime"><span>get<wbr/>Epoch<wbr/>Millis<wbr/>From<wbr/>Time</span><a href="#getepochmillisfromtime" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="getendofday"><span>get<wbr/>End<wbr/>Of<wbr/>Day</span><a href="#getendofday" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="getepochmillisfromtime-1"><span class="tsd-kind-call-signature">getEpochMillisFromTime</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">time</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">isSunrise</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><a href="#getepochmillisfromtime-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="getendofday-1"><span class="tsd-kind-call-signature">getEndOfDay</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Date</span><a href="#getendofday-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>The instant that <a href="#getdatefromtime" class="tsd-kind-method">getDateFromTime</a> describes, as milliseconds since
-the epoch, without building a <code>Temporal.ZonedDateTime</code>.</p>
-<p>Constructing a <code>ZonedDateTime</code> costs roughly 750ns because the IANA zone
-has to be resolved, and that dominates this calculation. Callers that only
-want an instant — a <code>Date</code>, or the difference between two times — can skip
-it. Deriving the instant arithmetically also avoids a <code>PlainTime</code>
-allocation and turns the day rollover into a subtraction rather than a
-~610ns <code>PlainDate.add({days})</code>.</p>
+<div class="tsd-comment tsd-typography"><p>Returns the moment the next calendar date begins on the location's clock.</p>
+</div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Date</span></h4><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/hebcal/noaa/blob/1924d94c4f6531ba428c6fd081c5feab496655ca/src/calculator.ts#L144">calculator.ts:144</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getlocalmeantime"><span>get<wbr/>Local<wbr/>Mean<wbr/>Time</span><a href="#getlocalmeantime" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getlocalmeantime-1"><span class="tsd-kind-call-signature">getLocalMeanTime</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">hours</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Date</span><a href="#getlocalmeantime-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Returns the moment when local mean time, which follows the longitude
+rather than a time zone, reaches an hour of the date.</p>
 </div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">time</span>: <span class="tsd-signature-type">number</span></span>
-<div class="tsd-comment tsd-typography"><p>The time in the format 18.75 for 6:45:00 PM, as returned by
-<a href="#getutcsunrise" class="tsd-kind-method">getUTCSunrise</a> / <a href="#getutcsunset" class="tsd-kind-method">getUTCSunset</a>, i.e. already
-normalized to <code>[0, 24)</code>.</p>
-</div></li>
-<li><span><span class="tsd-kind-parameter">isSunrise</span>: <span class="tsd-signature-type">boolean</span></span>
-<div class="tsd-comment tsd-typography"><p>true if the time is sunrise, and false if it is sunset</p>
+<li><span><span class="tsd-kind-parameter">hours</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>hours after midnight, such as 12 for noon or 13.5 for 1:30 PM</p>
 </div></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span></h4><p>milliseconds since the epoch, or <code>NaN</code> if <code>time</code> is <code>NaN</code></p>
-<aside class="tsd-sources">
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Date</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L841">index.ts:841</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hebcal/noaa/blob/1924d94c4f6531ba428c6fd081c5feab496655ca/src/calculator.ts#L278">calculator.ts:278</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getsealevelsunrise"><span>get<wbr/>Sea<wbr/>Level<wbr/>Sunrise</span><a href="#getsealevelsunrise" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="getsealevelsunrise-1"><span class="tsd-kind-call-signature">getSeaLevelSunrise</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getsealevelsunrise-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="getsealevelsunrise-1"><span class="tsd-kind-call-signature">getSeaLevelSunrise</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getsealevelsunrise-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>A method that returns the sunrise without <a href="#getelevationadjustment" class="tsd-kind-method">elevation</a>. Non-sunrise and sunset calculations such as dawn and dusk, depend on the amount of visible light,
-something that is not affected by elevation. This method returns sunrise calculated at sea level. This forms the
-base for dawn calculations that are calculated as a dip below the horizon before sunrise.</p>
+<div class="tsd-comment tsd-typography"><p>Returns sunrise as if the location were at sea level.</p>
 </div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>the <code>Date</code> representing the exact sea-level sunrise time. If the calculation can't be computed
-such as in the Arctic Circle where there is at least one day a year where the sun does not rise, and one
-where it does not set, a null will be returned. See detailed explanation on top of the page.</p>
-
-<div class="tsd-comment tsd-typography">
-<div class="tsd-tag-see">
-<h4 class="tsd-anchor-link" id="see-7">See<a href="#see-7" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><ul>
-<li>getSunrise</li>
-<li>getUTCSeaLevelSunrise</li>
-<li>getSeaLevelSunset()</li>
-</ul>
-</div></div><aside class="tsd-sources">
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L278">index.ts:278</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hebcal/noaa/blob/1924d94c4f6531ba428c6fd081c5feab496655ca/src/calculator.ts#L154">calculator.ts:154</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getsealevelsunset"><span>get<wbr/>Sea<wbr/>Level<wbr/>Sunset</span><a href="#getsealevelsunset" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="getsealevelsunset-1"><span class="tsd-kind-call-signature">getSeaLevelSunset</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getsealevelsunset-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="getsealevelsunset-1"><span class="tsd-kind-call-signature">getSeaLevelSunset</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getsealevelsunset-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>A method that returns the sunset without <a href="#getelevationadjustment" class="tsd-kind-method">elevation</a>. Non-sunrise and sunset calculations such as dawn and dusk, depend on the amount of visible light,
-something that is not affected by elevation. This method returns sunset calculated at sea level. This forms the
-base for dusk calculations that are calculated as a dip below the horizon after sunset.</p>
+<div class="tsd-comment tsd-typography"><p>Returns sunset as if the location were at sea level.</p>
 </div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>The <code>Date</code> representing the exact sea-level sunset time. If the calculation can't be computed
-such as in the Arctic Circle where there is at least one day a year where the sun does not rise, and one
-where it does not set, a null will be returned. See detailed explanation on top of the page.</p>
-
-<div class="tsd-comment tsd-typography">
-<div class="tsd-tag-see">
-<h4 class="tsd-anchor-link" id="see-8">See<a href="#see-8" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><ul>
-<li>getSunset</li>
-<li>getUTCSeaLevelSunset</li>
-</ul>
-</div></div><aside class="tsd-sources">
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L357">index.ts:357</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hebcal/noaa/blob/1924d94c4f6531ba428c6fd081c5feab496655ca/src/calculator.ts#L164">calculator.ts:164</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getsolarmidnight"><span>get<wbr/>Solar<wbr/>Midnight</span><a href="#getsolarmidnight" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getsolarmidnight-1"><span class="tsd-kind-call-signature">getSolarMidnight</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Date</span><a href="#getsolarmidnight-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Returns astronomical solar midnight at the end of the date, about 12 hours
+after <a href="#getsuntransit" class="tsd-kind-method">getSunTransit</a>. It may fall after midnight on the clock.</p>
+</div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Date</span></h4><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/hebcal/noaa/blob/1924d94c4f6531ba428c6fd081c5feab496655ca/src/calculator.ts#L237">calculator.ts:237</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getstartofday"><span>get<wbr/>Start<wbr/>Of<wbr/>Day</span><a href="#getstartofday" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getstartofday-1"><span class="tsd-kind-call-signature">getStartOfDay</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Date</span><a href="#getstartofday-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Returns the moment the calendar date begins on the location's clock. If
+clocks go forward at midnight, this is the first moment after the change.</p>
+</div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Date</span></h4><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/hebcal/noaa/blob/1924d94c4f6531ba428c6fd081c5feab496655ca/src/calculator.ts#L139">calculator.ts:139</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getsunrise"><span>get<wbr/>Sunrise</span><a href="#getsunrise" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="getsunrise-1"><span class="tsd-kind-call-signature">getSunrise</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getsunrise-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="getsunrise-1"><span class="tsd-kind-call-signature">getSunrise</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getsunrise-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>The getSunrise method Returns a <code>Date</code> representing the
-<a href="#getelevationadjustment" class="tsd-kind-method">elevation adjusted</a> sunrise time. The zenith used
-for the calculation uses GEOMETRIC_ZENITH geometric zenith of 90° plus
-<a href="#getelevationadjustment" class="tsd-kind-method">getElevationAdjustment</a>. This is adjusted
-to add approximately 50/60 of a degree to account for 34 archminutes of refraction
-and 16 archminutes for the sun's radius for a total of <a href="#adjustzenith" class="tsd-kind-method">90.83333°</a>.</p>
+<div class="tsd-comment tsd-typography"><p>Returns sunrise, adjusted for the location's elevation.</p>
 </div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>the <code>Date</code> representing the exact sunrise time. If the calculation can't be computed such as
-in the Arctic Circle where there is at least one day a year where the sun does not rise, and one where it
-does not set, a null will be returned. See detailed explanation on top of the page.</p>
-
-<div class="tsd-comment tsd-typography">
-<div class="tsd-tag-see">
-<h4 class="tsd-anchor-link" id="see-9">See<a href="#see-9" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><ul>
-<li>adjustZenith</li>
-<li>getSeaLevelSunrise()</li>
-<li>getUTCSunrise</li>
-</ul>
-</div></div><aside class="tsd-sources">
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L257">index.ts:257</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hebcal/noaa/blob/1924d94c4f6531ba428c6fd081c5feab496655ca/src/calculator.ts#L149">calculator.ts:149</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getsunriseoffsetbydegrees"><span>get<wbr/>Sunrise<wbr/>Offset<wbr/>By<wbr/>Degrees</span><a href="#getsunriseoffsetbydegrees" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="getsunriseoffsetbydegrees-1"><span class="tsd-kind-call-signature">getSunriseOffsetByDegrees</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">offsetZenith</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getsunriseoffsetbydegrees-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="getsunriseoffsetbydegrees-1"><span class="tsd-kind-call-signature">getSunriseOffsetByDegrees</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">zenith</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getsunriseoffsetbydegrees-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>A utility method that returns the time of an offset by degrees below or above the horizon of
-<a href="#getsunrise" class="tsd-kind-method">() sunrise</a>. Note that the degree offset is from the vertical, so for a calculation of 14°
-before sunrise, an offset of 14 + GEOMETRIC_ZENITH = 104 would have to be passed as a parameter.</p>
+<div class="tsd-comment tsd-typography"><p>Returns the time before solar noon when the center of the sun is at a
+zenith angle.</p>
+<p>A zenith of exactly 90 means sunrise, and is adjusted for refraction, the
+sun's radius and elevation. No other angle is adjusted.</p>
 </div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">offsetZenith</span>: <span class="tsd-signature-type">number</span></span>
-<div class="tsd-comment tsd-typography"><p>the degrees before <a href="#getsunrise" class="tsd-kind-method">getSunrise</a> to use in the calculation. For time after sunrise use
-negative numbers. Note that the degree offset is from the vertical, so for a calculation of 14°
-before sunrise, an offset of 14 + GEOMETRIC_ZENITH = 104 would have to be passed as a
-parameter.</p>
+<li><span><span class="tsd-kind-parameter">zenith</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>degrees from the vertical, so 16.1° below the horizon is <code>90 + 16.1</code></p>
 </div></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>The <code>Date</code> of the offset after (or before) <a href="#getsunrise" class="tsd-kind-method">getSunrise</a>. If the calculation
-can't be computed such as in the Arctic Circle where there is at least one day a year where the sun does
-not rise, and one where it does not set, a null will be returned. See detailed explanation on top of the
-page.</p>
-<aside class="tsd-sources">
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L438">index.ts:438</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hebcal/noaa/blob/1924d94c4f6531ba428c6fd081c5feab496655ca/src/calculator.ts#L206">calculator.ts:206</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getsunset"><span>get<wbr/>Sunset</span><a href="#getsunset" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="getsunset-1"><span class="tsd-kind-call-signature">getSunset</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getsunset-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="getsunset-1"><span class="tsd-kind-call-signature">getSunset</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getsunset-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>The getSunset method Returns a <code>Date</code> representing the
-<a href="#getelevationadjustment" class="tsd-kind-method">elevation adjusted</a> sunset time. The zenith used for
-the calculation uses GEOMETRIC_ZENITH geometric zenith of 90° plus
-<a href="#getelevationadjustment" class="tsd-kind-method">getElevationAdjustment</a>. This is adjusted
-to add approximately 50/60 of a degree to account for 34 archminutes of refraction
-and 16 archminutes for the sun's radius for a total of <a href="#adjustzenith" class="tsd-kind-method">90.83333°</a>.
-Note:
-In certain cases the calculates sunset will occur before sunrise. This will typically happen when a timezone
-other than the local timezone is used (calculating Los Angeles sunset using a GMT timezone for example). In this
-case the sunset date will be incremented to the following date.</p>
+<div class="tsd-comment tsd-typography"><p>Returns sunset, adjusted for the location's elevation.</p>
 </div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>The <code>Date</code> representing the exact sunset time. If the calculation can't be computed such as in
-the Arctic Circle where there is at least one day a year where the sun does not rise, and one where it
-does not set, a null will be returned. See detailed explanation on top of the page.</p>
-
-<div class="tsd-comment tsd-typography">
-<div class="tsd-tag-see">
-<h4 class="tsd-anchor-link" id="see-10">See<a href="#see-10" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><ul>
-<li>adjustZenith</li>
-<li>getSeaLevelSunset()</li>
-<li>getUTCSunset</li>
-</ul>
-</div></div><aside class="tsd-sources">
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L339">index.ts:339</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hebcal/noaa/blob/1924d94c4f6531ba428c6fd081c5feab496655ca/src/calculator.ts#L159">calculator.ts:159</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getsunsetoffsetbydegrees"><span>get<wbr/>Sunset<wbr/>Offset<wbr/>By<wbr/>Degrees</span><a href="#getsunsetoffsetbydegrees" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="getsunsetoffsetbydegrees-1"><span class="tsd-kind-call-signature">getSunsetOffsetByDegrees</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">offsetZenith</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getsunsetoffsetbydegrees-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="getsunsetoffsetbydegrees-1"><span class="tsd-kind-call-signature">getSunsetOffsetByDegrees</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">zenith</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getsunsetoffsetbydegrees-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>A utility method that returns the time of an offset by degrees below or above the horizon of <a href="#getsunset" class="tsd-kind-method">()</a>. Note that the degree offset is from the vertical, so for a calculation of 14° after sunset, an
-offset of 14 + GEOMETRIC_ZENITH = 104 would have to be passed as a parameter.</p>
+<div class="tsd-comment tsd-typography"><p>Returns the time after solar noon when the center of the sun is at a
+zenith angle.</p>
+<p>A zenith of exactly 90 means sunset, and is adjusted for refraction, the
+sun's radius and elevation. No other angle is adjusted.</p>
 </div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">offsetZenith</span>: <span class="tsd-signature-type">number</span></span>
-<div class="tsd-comment tsd-typography"><p>the degrees after <a href="#getsunset" class="tsd-kind-method">getSunset</a> to use in the calculation. For time before sunset use negative
-numbers. Note that the degree offset is from the vertical, so for a calculation of 14° after
-sunset, an offset of 14 + GEOMETRIC_ZENITH = 104 would have to be passed as a parameter.</p>
+<li><span><span class="tsd-kind-parameter">zenith</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>degrees from the vertical, so 8.5° below the horizon is <code>90 + 8.5</code></p>
 </div></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>The <code>Date</code>of the offset after (or before) <a href="#getsunset" class="tsd-kind-method">getSunset</a>. If the calculation can't
-be computed such as in the Arctic Circle where there is at least one day a year where the sun does not
-rise, and one where it does not set, a null will be returned. See detailed explanation on top of the
-page.</p>
-<aside class="tsd-sources">
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L460">index.ts:460</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hebcal/noaa/blob/1924d94c4f6531ba428c6fd081c5feab496655ca/src/calculator.ts#L218">calculator.ts:218</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getsuntransit"><span>get<wbr/>Sun<wbr/>Transit</span><a href="#getsuntransit" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="getsuntransit-1"><span class="tsd-kind-call-signature">getSunTransit</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">startOfDay</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">endOfDay</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getsuntransit-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="getsuntransit-1"><span class="tsd-kind-call-signature">getSunTransit</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Date</span><a href="#getsuntransit-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>A method that returns sundial or solar noon. It occurs when the Sun is <a href
-="http://en.wikipedia.org/wiki/Transit_%28astronomy%29">transiting</a> the <a
-href="http://en.wikipedia.org/wiki/Meridian_%28astronomy%29">celestial meridian</a>. In this class it is
-calculated as halfway between the sunrise and sunset passed to this method. This time can be slightly off the
-real transit time due to changes in declination (the lengthening or shortening day).</p>
+<div class="tsd-comment tsd-typography"><p>Returns astronomical solar noon, when the sun crosses the meridian. It
+exists on every date, even where the sun does not rise.</p>
+<p>This can differ by some seconds from the midpoint of sunrise and sunset.</p>
 </div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">startOfDay</span>: <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol"> = ...</span></span>
-<div class="tsd-comment tsd-typography"><p>the start of day for calculating the sun's transit. This can be sea level sunrise, visual sunrise (or
-any arbitrary start of day) passed to this method.</p>
-</div></li>
-<li><span><span class="tsd-kind-parameter">endOfDay</span>: <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol"> = ...</span></span>
-<div class="tsd-comment tsd-typography"><p>the end of day for calculating the sun's transit. This can be sea level sunset, visual sunset (or any
-arbitrary end of day) passed to this method.</p>
-</div></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>The <code>Date</code> representing Sun's transit. If the calculation can't be computed such as in the
-Arctic Circle where there is at least one day a year where the sun does not rise, and one where it does
-not set, null will be returned. See detailed explanation on top of the page.</p>
-<aside class="tsd-sources">
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Date</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L793">index.ts:793</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hebcal/noaa/blob/1924d94c4f6531ba428c6fd081c5feab496655ca/src/calculator.ts#L228">calculator.ts:228</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="gettemporalhour"><span>get<wbr/>Temporal<wbr/>Hour</span><a href="#gettemporalhour" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="gettemporalhour-1"><span class="tsd-kind-call-signature">getTemporalHour</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">startOfDay</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">endOfDay</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><a href="#gettemporalhour-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="gettemporalhour-1"><span class="tsd-kind-call-signature">getTemporalHour</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">startOfDay</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">endOfDay</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#gettemporalhour-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>A utility method that will allow the calculation of a temporal (solar) hour based on the sunrise and sunset
-passed as parameters to this method. An example of the use of this method would be the calculation of a
-non-elevation adjusted temporal hour by passing in <a href="#getsealevelsunrise" class="tsd-kind-method">() sea level sunrise</a> and
-<a href="#getsealevelsunset" class="tsd-kind-method">() sea level sunset</a> as parameters.</p>
+<div class="tsd-comment tsd-typography"><p>Returns the length in milliseconds of a temporal hour (<em>sha'ah zmanis</em>),
+one twelfth of the day, or <code>null</code> if either end of the day is <code>null</code>. The
+result is usually not a whole number.</p>
 </div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">startOfDay</span>: <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol"> = ...</span></span>
-<div class="tsd-comment tsd-typography"><p>The start of the day.</p>
+<li><span><span class="tsd-kind-parameter">startOfDay</span>: <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol"> = ...</span></span>
+<div class="tsd-comment tsd-typography"><p>default <a href="#getsealevelsunrise" class="tsd-kind-method">getSeaLevelSunrise</a></p>
 </div></li>
-<li><span><span class="tsd-kind-parameter">endOfDay</span>: <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol"> = ...</span></span>
-<div class="tsd-comment tsd-typography"><p>The end of the day.</p>
+<li><span><span class="tsd-kind-parameter">endOfDay</span>: <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol"> = ...</span></span>
+<div class="tsd-comment tsd-typography"><p>default <a href="#getsealevelsunset" class="tsd-kind-method">getSeaLevelSunset</a></p>
 </div></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span></h4><p>the <code>long</code> millisecond length of the temporal hour. If the calculation can't be computed a
-<code>NaN</code> will be returned. See detailed explanation on top of the page.</p>
-
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/hebcal/noaa/blob/1924d94c4f6531ba428c6fd081c5feab496655ca/src/calculator.ts#L264">calculator.ts:264</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="gettimeatazimuth"><span>get<wbr/>Time<wbr/>At<wbr/>Azimuth</span><a href="#gettimeatazimuth" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="gettimeatazimuth-1"><span class="tsd-kind-call-signature">getTimeAtAzimuth</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">azimuth</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">90</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">270</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#gettimeatazimuth-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Returns when the sun is due east (90) or due west (270), or <code>null</code> if that
+does not happen on the date, as on some dates in the tropics.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">azimuth</span>: <span class="tsd-signature-type">90</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">270</span></span></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Date</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4>
 <div class="tsd-comment tsd-typography">
-<div class="tsd-tag-see">
-<h4 class="tsd-anchor-link" id="see-11">See<a href="#see-11" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>getTemporalHour()</p>
+<div class="tsd-tag-throws">
+<h4 class="tsd-anchor-link" id="throws-1">Throws<a href="#throws-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>for any other azimuth</p>
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L763">index.ts:763</a></li></ul></aside></div></li></ul></section>
-<section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="getutcsealevelsunrise"><span>get<wbr/>UTC<wbr/>Sea<wbr/>Level<wbr/>Sunrise</span><a href="#getutcsealevelsunrise" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<ul class="tsd-signatures">
-<li class="">
-<div class="tsd-signature tsd-anchor-link" id="getutcsealevelsunrise-1"><span class="tsd-kind-call-signature">getUTCSeaLevelSunrise</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">zenith</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><a href="#getutcsealevelsunrise-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>A method that returns the sunrise in UTC time without correction for time zone offset from GMT and without using
-daylight savings time. Non-sunrise and sunset calculations such as dawn and dusk, depend on the amount of visible
-light, something that is not affected by elevation. This method returns UTC sunrise calculated at sea level. This
-forms the base for dawn calculations that are calculated as a dip below the horizon before sunrise.</p>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">zenith</span>: <span class="tsd-signature-type">number</span></span>
-<div class="tsd-comment tsd-typography"><p>the degrees below the horizon. For time after sunrise use negative numbers.</p>
-</div></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span></h4><p>The time in the format: 18.75 for 18:45:00 UTC/GMT. If the calculation can't be computed such as in the
-Arctic Circle where there is at least one day a year where the sun does not rise, and one where it does
-not set, <code>NaN</code> will be returned. See detailed explanation on top of the page.</p>
-
-<div class="tsd-comment tsd-typography">
-<div class="tsd-tag-see">
-<h4 class="tsd-anchor-link" id="see-12">See<a href="#see-12" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><ul>
-<li>getUTCSunrise</li>
-<li>getUTCSeaLevelSunset</li>
-</ul>
-</div></div><aside class="tsd-sources">
-<ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L501">index.ts:501</a></li></ul></aside></div></li></ul></section>
-<section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="getutcsealevelsunset"><span>get<wbr/>UTC<wbr/>Sea<wbr/>Level<wbr/>Sunset</span><a href="#getutcsealevelsunset" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<ul class="tsd-signatures">
-<li class="">
-<div class="tsd-signature tsd-anchor-link" id="getutcsealevelsunset-1"><span class="tsd-kind-call-signature">getUTCSeaLevelSunset</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">zenith</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><a href="#getutcsealevelsunset-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>A method that returns the sunset in UTC time without correction for elevation, time zone offset from GMT and
-without using daylight savings time. Non-sunrise and sunset calculations such as dawn and dusk, depend on the
-amount of visible light, something that is not affected by elevation. This method returns UTC sunset calculated
-at sea level. This forms the base for dusk calculations that are calculated as a dip below the horizon after
-sunset.</p>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">zenith</span>: <span class="tsd-signature-type">number</span></span>
-<div class="tsd-comment tsd-typography"><p>the degrees below the horizon. For time before sunset use negative numbers.</p>
-</div></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span></h4><p>The time in the format: 18.75 for 18:45:00 UTC/GMT. If the calculation can't be computed such as in the
-Arctic Circle where there is at least one day a year where the sun does not rise, and one where it does
-not set, <code>NaN</code> will be returned. See detailed explanation on top of the page.</p>
-
-<div class="tsd-comment tsd-typography">
-<div class="tsd-tag-see">
-<h4 class="tsd-anchor-link" id="see-13">See<a href="#see-13" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><ul>
-<li>getUTCSunset</li>
-<li>getUTCSeaLevelSunrise</li>
-</ul>
-</div></div><aside class="tsd-sources">
-<ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L545">index.ts:545</a></li></ul></aside></div></li></ul></section>
-<section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="getutcsunrise"><span>get<wbr/>UTC<wbr/>Sunrise</span><a href="#getutcsunrise" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<ul class="tsd-signatures">
-<li class="">
-<div class="tsd-signature tsd-anchor-link" id="getutcsunrise-1"><span class="tsd-kind-call-signature">getUTCSunrise</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">date</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">PlainDate</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">geoLocation</span><span class="tsd-signature-symbol">:</span> <a href="GeoLocation.html" class="tsd-signature-type tsd-kind-class">GeoLocation</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">zenith</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">adjustForElevation</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><a href="#getutcsunrise-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>A method that calculates UTC sunrise as well as any time based on an angle above or below sunrise.</p>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">date</span>: <span class="tsd-signature-type">PlainDate</span></span>
-<div class="tsd-comment tsd-typography"><p>Used to calculate day of year.</p>
-</div></li>
-<li><span><span class="tsd-kind-parameter">geoLocation</span>: <a href="GeoLocation.html" class="tsd-signature-type tsd-kind-class">GeoLocation</a></span>
-<div class="tsd-comment tsd-typography"><p>The location information used for astronomical calculating sun times.</p>
-</div></li>
-<li><span><span class="tsd-kind-parameter">zenith</span>: <span class="tsd-signature-type">number</span></span>
-<div class="tsd-comment tsd-typography"><p>the azimuth below the vertical zenith of 90 degrees. for sunrise typically the <a href="#adjustzenith" class="tsd-kind-method">*            zenith</a> used for the calculation uses geometric zenith of 90° and <a href="#adjustzenith" class="tsd-kind-method">adjusts</a>
-this slightly to account for solar refraction and the sun's radius. Another example would be
-<a href="#getbeginnauticaltwilight" class="tsd-kind-method">getBeginNauticalTwilight</a> that passes
-<a href="#nautical_zenith" class="tsd-kind-property">NAUTICAL_ZENITH</a> to this method.</p>
-</div></li>
-<li><span><span class="tsd-kind-parameter">adjustForElevation</span>: <span class="tsd-signature-type">boolean</span></span>
-<div class="tsd-comment tsd-typography"><p>Should the time be adjusted for elevation</p>
-</div></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span></h4><p>The UTC time of sunrise in 24 hour format. 5:45:00 AM will return 5.75.0. If an error was encountered in
-the calculation (expected behavior for some locations such as near the poles,
-<code>NaN</code> will be returned.</p>
-<aside class="tsd-sources">
-<ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L671">index.ts:671</a></li></ul></aside></div></li></ul></section>
-<section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="getutcsunrise0"><span>get<wbr/>UTC<wbr/>Sunrise0</span><a href="#getutcsunrise0" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<ul class="tsd-signatures">
-<li class="">
-<div class="tsd-signature tsd-anchor-link" id="getutcsunrise0-1"><span class="tsd-kind-call-signature">getUTCSunrise0</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">zenith</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><a href="#getutcsunrise0-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>A method that returns the sunrise in UTC time without correction for time zone offset from GMT and without using
-daylight savings time.</p>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">zenith</span>: <span class="tsd-signature-type">number</span></span>
-<div class="tsd-comment tsd-typography"><p>the degrees below the horizon. For time after sunrise use negative numbers.</p>
-</div></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span></h4><p>The time in the format: 18.75 for 18:45:00 UTC/GMT. If the calculation can't be computed such as in the
-Arctic Circle where there is at least one day a year where the sun does not rise, and one where it does
-not set, <code>NaN</code> will be returned. See detailed explanation on top of the page.</p>
-<aside class="tsd-sources">
-<ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L478">index.ts:478</a></li></ul></aside></div></li></ul></section>
-<section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="getutcsunset"><span>get<wbr/>UTC<wbr/>Sunset</span><a href="#getutcsunset" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<ul class="tsd-signatures">
-<li class="">
-<div class="tsd-signature tsd-anchor-link" id="getutcsunset-1"><span class="tsd-kind-call-signature">getUTCSunset</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">date</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">PlainDate</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">geoLocation</span><span class="tsd-signature-symbol">:</span> <a href="GeoLocation.html" class="tsd-signature-type tsd-kind-class">GeoLocation</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">zenith</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">adjustForElevation</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><a href="#getutcsunset-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>A method that calculates UTC sunset as well as any time based on an angle above or below sunset.</p>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">date</span>: <span class="tsd-signature-type">PlainDate</span></span>
-<div class="tsd-comment tsd-typography"><p>Used to calculate day of year.</p>
-</div></li>
-<li><span><span class="tsd-kind-parameter">geoLocation</span>: <a href="GeoLocation.html" class="tsd-signature-type tsd-kind-class">GeoLocation</a></span>
-<div class="tsd-comment tsd-typography"><p>The location information used for astronomical calculating sun times.</p>
-</div></li>
-<li><span><span class="tsd-kind-parameter">zenith</span>: <span class="tsd-signature-type">number</span></span>
-<div class="tsd-comment tsd-typography"><p>the azimuth below the vertical zenith of 90°. For sunset typically the <a href="#adjustzenith" class="tsd-kind-method">*            zenith</a> used for the calculation uses geometric zenith of 90° and <a href="#adjustzenith" class="tsd-kind-method">adjusts</a>
-this slightly to account for solar refraction and the sun's radius. Another example would be
-<a href="#getendnauticaltwilight" class="tsd-kind-method">getEndNauticalTwilight</a> that passes
-<a href="#nautical_zenith" class="tsd-kind-property">NAUTICAL_ZENITH</a> to this method.</p>
-</div></li>
-<li><span><span class="tsd-kind-parameter">adjustForElevation</span>: <span class="tsd-signature-type">boolean</span></span>
-<div class="tsd-comment tsd-typography"><p>Should the time be adjusted for elevation</p>
-</div></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span></h4><p>The UTC time of sunset in 24 hour format. 5:45:00 AM will return 5.75.0. If an error was encountered in
-the calculation (expected behavior for some locations such as near the poles,
-<code>NaN</code> will be returned.</p>
-<aside class="tsd-sources">
-<ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L718">index.ts:718</a></li></ul></aside></div></li></ul></section>
-<section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="getutcsunset0"><span>get<wbr/>UTC<wbr/>Sunset0</span><a href="#getutcsunset0" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<ul class="tsd-signatures">
-<li class="">
-<div class="tsd-signature tsd-anchor-link" id="getutcsunset0-1"><span class="tsd-kind-call-signature">getUTCSunset0</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">zenith</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><a href="#getutcsunset0-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>A method that returns the sunset in UTC time without correction for time zone offset from GMT and without using
-daylight savings time.</p>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">zenith</span>: <span class="tsd-signature-type">number</span></span>
-<div class="tsd-comment tsd-typography"><p>the degrees below the horizon. For time after sunset use negative numbers.</p>
-</div></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span></h4><p>The time in the format: 18.75 for 18:45:00 UTC/GMT. If the calculation can't be computed such as in the
-Arctic Circle where there is at least one day a year where the sun does not rise, and one where it does
-not set, <code>NaN</code> will be returned. See detailed explanation on top of the page.</p>
-
-<div class="tsd-comment tsd-typography">
-<div class="tsd-tag-see">
-<h4 class="tsd-anchor-link" id="see-14">See<a href="#see-14" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>getUTCSeaLevelSunset</p>
-</div></div><aside class="tsd-sources">
-<ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L521">index.ts:521</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hebcal/noaa/blob/1924d94c4f6531ba428c6fd081c5feab496655ca/src/calculator.ts#L247">calculator.ts:247</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getsolarazimuth"><code class="tsd-tag">Static</code><span>get<wbr/>Solar<wbr/>Azimuth</span><a href="#getsolarazimuth" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="getsolarazimuth-1"><span class="tsd-kind-call-signature">getSolarAzimuth</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">date</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ZonedDateTime</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">latitude</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">lon</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><a href="#getsolarazimuth-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="getsolarazimuth-1"><span class="tsd-kind-call-signature">getSolarAzimuth</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">instant</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Date</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">location</span><span class="tsd-signature-symbol">:</span> <a href="GeoLocation.html" class="tsd-signature-type tsd-kind-class">GeoLocation</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><a href="#getsolarazimuth-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Return the <a href="http://en.wikipedia.org/wiki/Celestial_coordinate_system">Solar Azimuth</a> for the
-horizontal coordinate system at the given location at the given time. Not corrected for altitude. True south is 0
-degrees.</p>
+<div class="tsd-comment tsd-typography"><p>Returns the sun's compass bearing in degrees at a moment, from 0 up to
+360: 90 is east and 180 is south.</p>
 </div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">date</span>: <span class="tsd-signature-type">ZonedDateTime</span></span>
-<div class="tsd-comment tsd-typography"><p>time of calculation</p>
-</div></li>
-<li><span><span class="tsd-kind-parameter">latitude</span>: <span class="tsd-signature-type">number</span></span>
-<div class="tsd-comment tsd-typography"><p>latitude of location for calculation</p>
-</div></li>
-<li><span><span class="tsd-kind-parameter">lon</span>: <span class="tsd-signature-type">number</span></span>
-<div class="tsd-comment tsd-typography"><p>longitude of location for calculation</p>
-</div></li></ul></div>
+<li><span><span class="tsd-kind-parameter">instant</span>: <span class="tsd-signature-type">Date</span></span></li>
+<li><span><span class="tsd-kind-parameter">location</span>: <a href="GeoLocation.html" class="tsd-signature-type tsd-kind-class">GeoLocation</a></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L1248">index.ts:1248</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hebcal/noaa/blob/1924d94c4f6531ba428c6fd081c5feab496655ca/src/calculator.ts#L298">calculator.ts:298</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getsolarelevation"><code class="tsd-tag">Static</code><span>get<wbr/>Solar<wbr/>Elevation</span><a href="#getsolarelevation" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="getsolarelevation-1"><span class="tsd-kind-call-signature">getSolarElevation</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">date</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ZonedDateTime</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">lat</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">lon</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><a href="#getsolarelevation-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="getsolarelevation-1"><span class="tsd-kind-call-signature">getSolarElevation</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">instant</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Date</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">location</span><span class="tsd-signature-symbol">:</span> <a href="GeoLocation.html" class="tsd-signature-type tsd-kind-class">GeoLocation</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><a href="#getsolarelevation-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Return the <a href="http://en.wikipedia.org/wiki/Celestial_coordinate_system">Solar Elevation</a> for the
-horizontal coordinate system at the given location at the given time. Can be negative if the sun is below the
-horizon. Not corrected for altitude.</p>
+<div class="tsd-comment tsd-typography"><p>Returns the sun's elevation above the horizon in degrees at a moment,
+including refraction. It is negative when the sun is below the horizon.
+The location's own elevation is not considered.</p>
 </div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">date</span>: <span class="tsd-signature-type">ZonedDateTime</span></span>
-<div class="tsd-comment tsd-typography"><p>time of calculation</p>
-</div></li>
-<li><span><span class="tsd-kind-parameter">lat</span>: <span class="tsd-signature-type">number</span></span>
-<div class="tsd-comment tsd-typography"><p>latitude of location for calculation</p>
-</div></li>
-<li><span><span class="tsd-kind-parameter">lon</span>: <span class="tsd-signature-type">number</span></span>
-<div class="tsd-comment tsd-typography"><p>longitude of location for calculation</p>
-</div></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span></h4><p>solar elevation in degrees - horizon is 0 degrees, civil twilight is -6 degrees</p>
-<aside class="tsd-sources">
+<li><span><span class="tsd-kind-parameter">instant</span>: <span class="tsd-signature-type">Date</span></span></li>
+<li><span><span class="tsd-kind-parameter">location</span>: <a href="GeoLocation.html" class="tsd-signature-type tsd-kind-class">GeoLocation</a></span></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L1206">index.ts:1206</a></li></ul></aside></div></li></ul></section>
-<section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="gettimeoffset"><code class="tsd-tag">Static</code><span>get<wbr/>Time<wbr/>Offset</span><a href="#gettimeoffset" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<ul class="tsd-signatures">
-<li class="">
-<div class="tsd-signature tsd-anchor-link" id="gettimeoffset-1"><span class="tsd-kind-call-signature">getTimeOffset</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">time</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">offset</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#gettimeoffset-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>A utility method that returns a date offset by the offset time passed in. Please note that the level of light
-during twilight is not affected by elevation, so if this is being used to calculate an offset before sunrise or
-after sunset with the intent of getting a rough &quot;level of light&quot; calculation, the sunrise or sunset time passed
-to this method should be sea level sunrise and sunset.</p>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">time</span>: <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></span>
-<div class="tsd-comment tsd-typography"><p>the start time</p>
-</div></li>
-<li><span><span class="tsd-kind-parameter">offset</span>: <span class="tsd-signature-type">number</span></span>
-<div class="tsd-comment tsd-typography"><p>the offset in milliseconds to add to the time.</p>
-</div></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">ZonedDateTime</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>the <code>Date</code> with the offset in milliseconds added to it</p>
-<aside class="tsd-sources">
-<ul>
-<li>Defined in <a href="https://github.com/hebcal/noaa/blob/bd9703a4dda88d73d525e7b52abc70e7635bc571/src/index.ts#L412">index.ts:412</a></li></ul></aside></div></li></ul></section></section></details></div>
+<li>Defined in <a href="https://github.com/hebcal/noaa/blob/1924d94c4f6531ba428c6fd081c5feab496655ca/src/calculator.ts#L290">calculator.ts:290</a></li></ul></aside></div></li></ul></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
@@ -831,9 +423,9 @@ to this method should be sea level sunrise and sunset.</p>
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Constructors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Constructors</summary>
 <div><a href="#constructor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Constructor"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a></div></details>
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Properties</summary>
-<div><a href="#astronomical_zenith"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ASTRONOMICAL_<wbr/>ZENITH</span></a><a href="#civil_zenith"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>CIVIL_<wbr/>ZENITH</span></a><a href="#nautical_zenith"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>NAUTICAL_<wbr/>ZENITH</span></a></div></details>
+<div><a href="#location"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>location</span></a></div></details>
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Methods</summary>
-<div><a href="#adjustzenith"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>adjust<wbr/>Zenith</span></a><a href="#getbeginastronomicaltwilight"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Begin<wbr/>Astronomical<wbr/>Twilight</span></a><a href="#getbeginciviltwilight"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Begin<wbr/>Civil<wbr/>Twilight</span></a><a href="#getbeginnauticaltwilight"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Begin<wbr/>Nautical<wbr/>Twilight</span></a><a href="#getdatefromtime" class="tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Date<wbr/>From<wbr/>Time</span></a><a href="#getelevationadjustment"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Elevation<wbr/>Adjustment</span></a><a href="#getendastronomicaltwilight"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>End<wbr/>Astronomical<wbr/>Twilight</span></a><a href="#getendciviltwilight"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>End<wbr/>Civil<wbr/>Twilight</span></a><a href="#getendnauticaltwilight"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>End<wbr/>Nautical<wbr/>Twilight</span></a><a href="#getepochmillisfromtime"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Epoch<wbr/>Millis<wbr/>From<wbr/>Time</span></a><a href="#getsealevelsunrise"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Sea<wbr/>Level<wbr/>Sunrise</span></a><a href="#getsealevelsunset"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Sea<wbr/>Level<wbr/>Sunset</span></a><a href="#getsunrise"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Sunrise</span></a><a href="#getsunriseoffsetbydegrees"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Sunrise<wbr/>Offset<wbr/>By<wbr/>Degrees</span></a><a href="#getsunset"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Sunset</span></a><a href="#getsunsetoffsetbydegrees"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Sunset<wbr/>Offset<wbr/>By<wbr/>Degrees</span></a><a href="#getsuntransit"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Sun<wbr/>Transit</span></a><a href="#gettemporalhour"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Temporal<wbr/>Hour</span></a><a href="#getutcsealevelsunrise"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>UTC<wbr/>Sea<wbr/>Level<wbr/>Sunrise</span></a><a href="#getutcsealevelsunset"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>UTC<wbr/>Sea<wbr/>Level<wbr/>Sunset</span></a><a href="#getutcsunrise"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>UTC<wbr/>Sunrise</span></a><a href="#getutcsunrise0"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>UTC<wbr/>Sunrise0</span></a><a href="#getutcsunset"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>UTC<wbr/>Sunset</span></a><a href="#getutcsunset0"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>UTC<wbr/>Sunset0</span></a><a href="#getsolarazimuth"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Solar<wbr/>Azimuth</span></a><a href="#getsolarelevation"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Solar<wbr/>Elevation</span></a><a href="#gettimeoffset"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Time<wbr/>Offset</span></a></div></details></div></details></div>
+<div><a href="#getbeginastronomicaltwilight"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Begin<wbr/>Astronomical<wbr/>Twilight</span></a><a href="#getbeginciviltwilight"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Begin<wbr/>Civil<wbr/>Twilight</span></a><a href="#getbeginnauticaltwilight"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Begin<wbr/>Nautical<wbr/>Twilight</span></a><a href="#getendastronomicaltwilight"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>End<wbr/>Astronomical<wbr/>Twilight</span></a><a href="#getendciviltwilight"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>End<wbr/>Civil<wbr/>Twilight</span></a><a href="#getendnauticaltwilight"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>End<wbr/>Nautical<wbr/>Twilight</span></a><a href="#getendofday"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>End<wbr/>Of<wbr/>Day</span></a><a href="#getlocalmeantime"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Local<wbr/>Mean<wbr/>Time</span></a><a href="#getsealevelsunrise"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Sea<wbr/>Level<wbr/>Sunrise</span></a><a href="#getsealevelsunset"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Sea<wbr/>Level<wbr/>Sunset</span></a><a href="#getsolarmidnight"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Solar<wbr/>Midnight</span></a><a href="#getstartofday"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Start<wbr/>Of<wbr/>Day</span></a><a href="#getsunrise"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Sunrise</span></a><a href="#getsunriseoffsetbydegrees"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Sunrise<wbr/>Offset<wbr/>By<wbr/>Degrees</span></a><a href="#getsunset"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Sunset</span></a><a href="#getsunsetoffsetbydegrees"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Sunset<wbr/>Offset<wbr/>By<wbr/>Degrees</span></a><a href="#getsuntransit"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Sun<wbr/>Transit</span></a><a href="#gettemporalhour"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Temporal<wbr/>Hour</span></a><a href="#gettimeatazimuth"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Time<wbr/>At<wbr/>Azimuth</span></a><a href="#getsolarazimuth"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Solar<wbr/>Azimuth</span></a><a href="#getsolarelevation"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Solar<wbr/>Elevation</span></a></div></details></div></details></div>
 <div class="site-menu">
 <nav class="tsd-navigation"><a href="../modules.html">@hebcal/noaa</a>
 <ul class="tsd-small-nested-navigation" id="tsd-nav-container">
